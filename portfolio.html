@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef0ec; --sheet:#fbfbf8; --ink:#1c2a2e; --muted:#5d6b6e;
+  --line:#cfd6d2; --accent:#1f5666; --accent-soft:#d9e6e8;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:56px 36px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.name{font-family:var(--serif);font-size:2.2rem;line-height:1.1;font-weight:500}
+.role{margin-top:14px;color:var(--muted);font-size:.95rem}
+nav{display:flex;flex-direction:column;gap:6px;margin-top:48px}
+nav a{text-decoration:none;color:var(--muted);padding:4px 0 4px 14px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
+.side-foot{font-size:.85rem;color:var(--muted)}
+.side-foot a{display:block;text-decoration:none;padding:2px 0}
+.side-foot a:hover{color:var(--accent)}
+
+main{padding:0 clamp(24px,6vw,96px) 120px;max-width:1100px}
+section{padding-top:96px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:28px}
+
+/* hero: единственная «выходная» анимация страницы */
+.hero{padding-top:120px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.12;letter-spacing:-.01em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}
+.hero h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p{margin-top:32px;max-width:52ch;color:var(--muted);font-size:1.1rem;opacity:0;animation:fade .8s .7s forwards}
+@keyframes fade{to{opacity:1}}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{font-family:var(--serif);font-size:1.2rem;line-height:1.65}
+.about p+p{margin-top:1em}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--muted)}
+.facts span:last-child{text-align:right}
+
+/* фильтр */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.filters button{font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 16px;border-radius:99px;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--accent);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* документы: листы на столе */
+.docs{columns:3 220px;column-gap:28px}
+.doc{break-inside:avoid;margin-bottom:36px;cursor:pointer;background:none;border:0;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.doc .paper{background:var(--sheet);padding:10px;box-shadow:0 1px 2px rgba(28,42,46,.12),0 10px 24px -14px rgba(28,42,46,.35);transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.doc:hover .paper,.doc:focus-visible .paper{transform:rotate(0) translateY(-4px);box-shadow:0 2px 3px rgba(28,42,46,.12),0 22px 32px -16px rgba(28,42,46,.4)}
+.doc img{display:block;width:100%;height:auto}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--ratio,3/4);background:repeating-linear-gradient(135deg,var(--accent-soft) 0 10px,#e6eeef 10px 20px);color:var(--accent);font-size:.85rem;text-align:center;padding:16px}
+.doc h3{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.3;margin-top:14px}
+.doc small{display:block;color:var(--muted);font-size:.85rem}
+.doc.hide{display:none}
+
+/* работы */
+.works{list-style:none;border-top:1px solid var(--line)}
+.work{border-bottom:1px solid var(--line)}
+.work>button{display:grid;grid-template-columns:70px 1fr 24px;gap:16px;align-items:baseline;width:100%;padding:22px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.work .y{color:var(--muted);font-variant-numeric:tabular-nums}
+.work h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.3}
+.work .meta{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.work .plus{width:14px;height:14px;position:relative;justify-self:end;align-self:center}
+.work .plus::before,.work .plus::after{content:"";position:absolute;background:var(--accent);inset:6px 0 auto;height:2px;transition:transform .3s}
+.work .plus::after{transform:rotate(90deg)}
+.work.open .plus::after{transform:rotate(0)}
+.work .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.work.open .body{grid-template-rows:1fr}
+.work .body>div{overflow:hidden;padding-left:86px;padding-right:40px}
+.work .body p{padding-bottom:22px;max-width:62ch}
+.work .body a{color:var(--accent)}
+
+.contacts{display:grid;gap:10px;font-family:var(--serif);font-size:1.3rem}
+.contacts a{text-decoration-color:var(--line);text-underline-offset:5px;transition:text-decoration-color .2s}
+.contacts a:hover{text-decoration-color:var(--accent)}
+
+/* просмотр скана */
+dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;padding:0;color:#fff}
+dialog::backdrop{background:rgba(18,28,31,.88)}
+.lb{display:grid;place-items:center;height:100%;padding:40px 70px;position:relative}
+.lb figure{max-width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb img,.lb .ph{max-height:76vh;max-width:100%;width:auto;background:var(--sheet)}
+.lb .ph{width:min(520px,80vw);height:70vh;aspect-ratio:auto}
+.lb figcaption{text-align:center;font-family:var(--serif);font-size:1.15rem}
+.lb figcaption small{display:block;font-family:var(--sans);font-size:.85rem;opacity:.7}
+.lb button{position:absolute;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.15)}
+.lb .x{top:20px;right:20px}.lb .p{left:14px}.lb .n{right:14px}
+dialog[open] figure{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:28px 24px;border-right:0;border-bottom:1px solid var(--line);gap:20px}
+  nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px;margin-top:20px}
+  nav a{border-left:0;padding:2px 0}
+  .side-foot{display:none}
+  .hero{padding-top:64px}
+  .about{grid-template-columns:1fr}
+  .work>button{grid-template-columns:52px 1fr 20px}
+  .work .body>div{padding-left:68px;padding-right:0}
+  .lb{padding:56px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 span i{transform:none}.hero p{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div>
+      <div class="name" id="s-name"></div>
+      <div class="role" id="s-role"></div>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#docs">Достижения</a>
+        <a href="#works">Научные работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+    <div class="side-foot" id="s-foot"></div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1 id="hero-title"></h1>
+      <p id="hero-text"></p>
+    </header>
+
+    <section id="about">
+      <h2>Обо мне</h2>
+      <div class="about">
+        <div id="about-text"></div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </section>
+
+    <section id="docs">
+      <h2>Достижения</h2>
+      <div class="filters" id="filters"></div>
+      <div class="docs" id="docs-grid"></div>
+    </section>
+
+    <section id="works">
+      <h2>Научные работы</h2>
+      <ul class="works" id="works-list"></ul>
+    </section>
+
+    <section id="contacts">
+      <h2>Контакты</h2>
+      <div class="contacts" id="contacts-list"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="lb">
+  <div class="lb">
+    <button class="x" aria-label="Закрыть">✕</button>
+    <button class="p" aria-label="Предыдущий">‹</button>
+    <figure id="lb-fig"></figure>
+    <button class="n" aria-label="Следующий">›</button>
+  </div>
+</dialog>
+
+<script>
+/* ============ ВСЁ СОДЕРЖИМОЕ ЗАПОЛНЯЕТСЯ ЗДЕСЬ ============ */
+const PROFILE = {
+  name: "Овинников Илья",
+  role: "Школьник, исследователь",           // или «Студент МГУ, физический факультет»
+  heroLines: ["«Недостаточно овладеть", "премудростью, нужно также", "уметь пользоваться ею»"],  // ровно 3 короткие строки
+  heroText: "Считаю академический путь главным вектором личного развития и в долгосрочной перспективе стремлюсь к получению высшей ученой степени — доктора наук.",
+  about: [
+    "Занимаюсь изучением английского языка с целью академической работы, освоения зарубежной литературы и анализа оригинальных научных текстов.",
+    "Углублённо занимаюсь вопросами теоретической философии, международных отношений, а также изучением политических процессов и исторических контекстов различных эпох.",
+    "Активно развиваю навыки риторики и ораторского искусства, рассматривая публичные выступления как неотъёмлемую часть академической деятельности и репрезентации научных идей."
+  ],
+  facts: [
+    ["Учёба", "Школа 9 класс"],
+    ["Направления", "Гуманитарные дисциплины, астрономия"],
+    ["Языки", "Русский, английский B2"],
+    ["Город", "Александров"]
+  ],
+  contacts: [
+    ["Почта", "mailto:whattis@icloud.com", "whattis@icloud.com"],
+    ["Telegram", "https://t.me/vesmina", "@vesmina"]
+  ]
+};
+
+/* type: любая категория, из неё сами собой появятся кнопки фильтра.
+   img: путь к скану (например "img/diploma1.jpg"). Пока пусто, показывается заглушка.
+   ratio: пропорции скана, например "3/4" (вертикальный) или "4/3" (горизонтальный). */
+const DOCS = [
+  {type:"Грамоты", title:"Победитель олимпиады", sub:"Название олимпиады, 2025", img:"", ratio:"3/4"},
+  {type:"Дипломы", title:"Диплом призёра", sub:"Конференция, 2025", img:"", ratio:"4/3"},
+  {type:"Сертификаты", title:"Сертификат о прохождении курса", sub:"Платформа, 2024", img:"", ratio:"4/3"},
+  {type:"Грамоты", title:"Грамота за участие", sub:"Организация, 2024", img:"", ratio:"3/4"},
+  {type:"Дипломы", title:"Диплом II степени", sub:"Конкурс, 2023", img:"", ratio:"3/4"}
+];
+
+/* link: ссылка на PDF или публикацию (можно оставить пустой строкой) */
+const WORKS = [
+  {year:"2025", title:"Название исследовательской работы", meta:"Конференция или конкурс, результат",
+   text:"Краткое описание: какую задачу решали, каким методом, что получилось. Три-четыре предложения.", link:""},
+  {year:"2024", title:"Название второй работы", meta:"Журнал или сборник",
+   text:"Краткое описание работы.", link:""}
+];
+/* =========================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* профиль */
+document.title = PROFILE.name + " — портфолио";
+$('#s-name').textContent = PROFILE.name;
+$('#s-role').textContent = PROFILE.role;
+$('#hero-title').innerHTML = PROFILE.heroLines.map(l => `<span><i>${esc(l)}</i></span>`).join('');
+$('#hero-text').textContent = PROFILE.heroText;
+$('#about-text').innerHTML = PROFILE.about.map(t => `<p>${esc(t)}</p>`).join('');
+$('#facts').innerHTML = PROFILE.facts.map(f => `<li><span>${esc(f[0])}</span><span>${esc(f[1])}</span></li>`).join('');
+const links = PROFILE.contacts.map(c => `<a href="${esc(c[1])}">${esc(c[2])}</a>`).join('');
+$('#contacts-list').innerHTML = PROFILE.contacts.map(c => `<div>${esc(c[0])}: <a href="${esc(c[1])}">${esc(c[2])}</a></div>`).join('');
+$('#s-foot').innerHTML = links;
+
+/* документы */
+const grid = $('#docs-grid');
+const tilts = [-1.6, 1.2, -.8, 1.8, -1.2, .8];
+grid.innerHTML = DOCS.map((d, i) => `
+  <button class="doc" data-i="${i}" data-type="${esc(d.type)}" style="--tilt:${tilts[i % tilts.length]}deg">
+    <div class="paper">${d.img ? `<img src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy">`
+      : `<div class="ph" style="--ratio:${esc(d.ratio || '3/4')}">Здесь будет скан</div>`}</div>
+    <h3>${esc(d.title)}</h3><small>${esc(d.sub || '')}</small>
+  </button>`).join('');
+
+const types = ["Все", ...new Set(DOCS.map(d => d.type))];
+const fbox = $('#filters');
+fbox.innerHTML = types.map((t, i) => `<button aria-pressed="${i === 0}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+fbox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  fbox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  grid.querySelectorAll('.doc').forEach(d => d.classList.toggle('hide', b.dataset.t !== 'Все' && d.dataset.type !== b.dataset.t));
+});
+
+/* просмотр */
+const lb = $('#lb'), fig = $('#lb-fig');
+let cur = 0;
+const visible = () => [...grid.querySelectorAll('.doc:not(.hide)')].map(d => +d.dataset.i);
+function show(i){
+  cur = i; const d = DOCS[i];
+  fig.innerHTML = (d.img ? `<img src="${esc(d.img)}" alt="${esc(d.title)}">` : `<div class="ph">Здесь будет скан</div>`)
+    + `<figcaption>${esc(d.title)}<small>${esc(d.sub || '')}</small></figcaption>`;
+}
+function step(dir){ const v = visible(); show(v[(v.indexOf(cur) + dir + v.length) % v.length]); }
+grid.addEventListener('click', e => { const b = e.target.closest('.doc'); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+lb.querySelector('.x').onclick = () => lb.close();
+lb.querySelector('.p').onclick = () => step(-1);
+lb.querySelector('.n').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target.classList.contains('lb')) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+/* работы */
+$('#works-list').innerHTML = WORKS.map(w => `
+  <li class="work">
+    <button aria-expanded="false">
+      <span class="y">${esc(w.year)}</span>
+      <span><h3>${esc(w.title)}</h3><span class="meta">${esc(w.meta || '')}</span></span>
+      <span class="plus"></span>
+    </button>
+    <div class="body"><div><p>${esc(w.text || '')}${w.link ? ` <a href="${esc(w.link)}" target="_blank" rel="noopener">Читать работу</a>` : ''}</p></div></div>
+  </li>`).join('');
+$('#works-list').addEventListener('click', e => {
+  const b = e.target.closest('.work > button'); if (!b) return;
+  const li = b.parentElement, open = li.classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+});
+
+/* подсветка раздела в меню */
+const navLinks = [...document.querySelectorAll('nav a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
